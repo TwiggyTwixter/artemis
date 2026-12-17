@@ -31,3 +31,9 @@ logs/
 # IDE configuration
 .idea/
 .vscode/
+
+# Code coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
