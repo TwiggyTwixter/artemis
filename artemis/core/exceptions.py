@@ -7,4 +7,8 @@ class InvalidStateTransition(ArtemisError):
 
 
 class InvalidAgentConfiguration(ArtemisError):
-    """Raised when an invalid configuration is made."""
+    """Raised when an invalid agent configuration is made."""
+
+
+class InvalidTaskConfiguration(ArtemisError):
+    """Raised when an invalid task configuration is made."""
