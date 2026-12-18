@@ -4,3 +4,7 @@ class ArtemisError(Exception):
 
 class InvalidStateTransition(ArtemisError):
     """Raised when an invalid state transition is attempted."""
+
+
+class InvalidAgentConfiguration(ArtemisError):
+    """Raised when an invalid configuration is made."""
