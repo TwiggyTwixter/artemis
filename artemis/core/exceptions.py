@@ -12,3 +12,23 @@ class InvalidAgentConfiguration(ArtemisError):
 
 class InvalidTaskConfiguration(ArtemisError):
     """Raised when an invalid task configuration is made."""
+
+
+class AgentRegistryError(ArtemisError):
+    """Base exception for agent registry operations."""
+
+
+class DuplicateAgentError(AgentRegistryError):
+    """Existing agent is registered."""
+
+
+class AgentNotFoundError(AgentRegistryError):
+    """Agent is not found in the registry"""
+
+
+class InvalidAgentRegistration(AgentRegistryError):
+    """Invalid Agent object."""
+
+
+class AgentRemovalError(AgentRegistryError):
+    """Agent cannot be removed from registry."""
