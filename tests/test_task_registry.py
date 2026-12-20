@@ -100,7 +100,7 @@ def test_task_registry_rejects_missing_task(registry: TaskRegistry) -> None:
     with pytest.raises(TaskNotFoundError) as exc_info:
         registry.get(task_id)
 
-    assert str(exc_info.value) == f"Task id {task_id} is not found"
+    assert str(exc_info.value) == f"Task id {task_id} was not found"
     assert len(registry) == 0
 
 
@@ -325,7 +325,7 @@ def test_task_registry_cannot_unregister_missing_task(
     with pytest.raises(TaskNotFoundError) as exc_info:
         registry.unregister(task_id)
 
-    assert str(exc_info.value) == f"Task id {task_id} is not found"
+    assert str(exc_info.value) == f"Task id {task_id} was not found"
     assert len(registry) == 1
     assert dns.id in registry
     assert registry.get(dns.id) is dns

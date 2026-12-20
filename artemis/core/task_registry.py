@@ -38,7 +38,7 @@ class TaskRegistry:
         if not isinstance(task_id, UUID):
             raise TaskRegistryError("Task id must be a UUID")
         if task_id not in self._tasks:
-            raise TaskNotFoundError(f"Task id {task_id} is not found")
+            raise TaskNotFoundError(f"Task id {task_id} was not found")
 
         return self._tasks[task_id]
 
