@@ -32,3 +32,23 @@ class InvalidAgentRegistration(AgentRegistryError):
 
 class AgentRemovalError(AgentRegistryError):
     """Agent cannot be removed from registry."""
+
+
+class TaskRegistryError(ArtemisError):
+    """Base exception for task registry operations."""
+
+
+class DuplicateTaskError(TaskRegistryError):
+    """Duplicate task UUID."""
+
+
+class TaskNotFoundError(TaskRegistryError):
+    """Requested task does not exist."""
+
+
+class InvalidTaskRegistration(TaskRegistryError):
+    """Invalid object supplied for registration."""
+
+
+class TaskRemovalError(TaskRegistryError):
+    """Task cannot safely be removed."""
