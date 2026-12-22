@@ -25,6 +25,7 @@ def test_task_default_initialization():
     assert task.error is None
     assert isinstance(task.created_at, datetime)
     assert task.created_at.utcoffset() == timedelta()
+    assert task.required_capabilities == set()
 
 
 def test_task_custom_initialization():
@@ -32,8 +33,15 @@ def test_task_custom_initialization():
     description = "Investigate connectivity failure"
     task_id = uuid4()
     created_at = datetime.now(UTC)
+    required_capabilities = {"dns", "routing"}
 
-    task = Task(title=title, description=description, id=task_id, created_at=created_at)
+    task = Task(
+        title=title,
+        description=description,
+        id=task_id,
+        created_at=created_at,
+        required_capabilities=required_capabilities,
+    )
 
     assert task.title == title
     assert task.description == description
@@ -41,6 +49,49 @@ def test_task_custom_initialization():
     assert task.created_at == created_at
     assert task.state == TaskState.PENDING
     assert task.assigned_agent_id is None
+    assert task.required_capabilities == required_capabilities
+
+
+def test_task_required_capabilities_are_independent() -> None:
+    task1 = Task("DNS", "Investigate")
+    task2 = Task("Intrusion Detected", "Investigate")
+
+    task1.required_capabilities.add("dns")
+
+    assert task1.required_capabilities == {"dns"}
+    assert task2.required_capabilities == set()
+
+
+@pytest.mark.parametrize(
+    "invalid_capabilities", [None, [], {}, "dns", 123, ("dns", "routing")]
+)
+def test_task_rejects_invalid_required_capabilities_type(
+    invalid_capabilities: object,
+) -> None:
+    with pytest.raises(InvalidTaskConfiguration) as exc_info:
+        Task(
+            "DNS Issue",
+            "Investigate and Resolve",
+            required_capabilities=invalid_capabilities,
+        )
+
+    assert str(exc_info.value) == "Task required capabilities must be a set"
+
+
+@pytest.mark.parametrize(
+    "invalid_capabilities",
+    [{""}, {"  "}, {123}, {None}, {True}, {"dns", 123}, {"dns", ""}, {"dns", "  "}],
+)
+def test_task_rejects_invalid_required_capability_contents(
+    invalid_capabilities: set[object],
+) -> None:
+    with pytest.raises(InvalidTaskConfiguration) as exc_info:
+        Task("DNS", "Investigate", required_capabilities=invalid_capabilities)
+
+    assert (
+        str(exc_info.value)
+        == "Task required capabilities must contain only non-empty strings"
+    )
 
 
 def test_task_unique_ids():

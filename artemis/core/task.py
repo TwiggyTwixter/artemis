@@ -10,14 +10,15 @@ from artemis.core.state import TaskState, validate_task_transition
 class Task:
     title: str
     description: str
-    _assigned_agent_id: UUID | None = field(default=None, init=False, repr=False)
     id: UUID = field(default_factory=uuid4)
+    _assigned_agent_id: UUID | None = field(default=None, init=False, repr=False)
     _state: TaskState = field(
         default=TaskState.PENDING,
         init=False,
         repr=False,
     )
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+    required_capabilities: set[str] = field(default_factory=set)
     _started_at: datetime | None = field(default=None, init=False, repr=False)
     _completed_at: datetime | None = field(default=None, init=False, repr=False)
     _result: str | None = field(default=None, init=False, repr=False)
@@ -62,6 +63,13 @@ class Task:
             )
         if self.created_at.utcoffset() != timedelta(0):
             raise InvalidTaskConfiguration("Task creation timestamp must be in UTC")
+        if not isinstance(self.required_capabilities, set):
+            raise InvalidTaskConfiguration("Task required capabilities must be a set")
+        for capability in self.required_capabilities:
+            if not isinstance(capability, str) or not capability.strip():
+                raise InvalidTaskConfiguration(
+                    "Task required capabilities must contain only non-empty strings"
+                )
 
     def assign(self, agent_id: UUID) -> None:
         if not isinstance(agent_id, UUID):

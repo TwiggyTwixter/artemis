@@ -52,3 +52,11 @@ class InvalidTaskRegistration(TaskRegistryError):
 
 class TaskRemovalError(TaskRegistryError):
     """Task cannot safely be removed."""
+
+
+class SchedulerError(ArtemisError):
+    """Base exception for scheduler operations."""
+
+
+class InvalidSchedulerConfiguration(SchedulerError):
+    """Raised when the scheduler receives an invalid configuration"""
