@@ -60,3 +60,23 @@ class SchedulerError(ArtemisError):
 
 class InvalidSchedulerConfiguration(SchedulerError):
     """Raised when the scheduler receives an invalid configuration"""
+
+
+class TaskExecutionError(ArtemisError):
+    """Base exception for task execution operations."""
+
+
+class InvalidExecutorConfiguration(TaskExecutionError):
+    """Invalid execution engine configuration."""
+
+
+class InvalidHandlerRegistration(TaskExecutionError):
+    """Invalid execution handler supplied for registration."""
+
+
+class DuplicateHandlerError(TaskExecutionError):
+    """An execution handler is already registered."""
+
+
+class HandlerNotFoundError(TaskExecutionError):
+    """No execution handler exists for the requested operation."""

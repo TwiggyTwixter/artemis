@@ -26,6 +26,14 @@ class TaskScheduler:
         self._agent_registry = agent_registry
         self._task_registry = task_registry
 
+    @property
+    def agent_registry(self) -> AgentRegistry:
+        return self._agent_registry
+
+    @property
+    def task_registry(self) -> TaskRegistry:
+        return self._task_registry
+
     def _get_busy_assigned_agent(
         self,
         task: Task,
